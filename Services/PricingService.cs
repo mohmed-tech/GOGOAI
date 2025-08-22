@@ -1,6 +1,7 @@
+using FixoraBackend.Interfaces;
 using System;
 
-public class PricingService
+public class PricingService : IPricingService
 {
     public double CalculateEstimate(PricingRequest input)
     {

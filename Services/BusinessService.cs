@@ -1,3 +1,4 @@
+using FixoraBackend.Interfaces;
 using FixoraBackend.DTOs.DTOs;
 using FixoraBackend.Models;
 using Microsoft.EntityFrameworkCore;
@@ -5,68 +6,71 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-public class BusinessService
+namespace FixoraBackend.Services
 {
-    private readonly MainDbContext _db;
-
-    public BusinessService(MainDbContext db)
+    public class BusinessService : IBusinessService
     {
-        _db = db;
-    }
+        private readonly MainDbContext _db;
 
-    public async Task<BusinessClient> CreateClientAsync(BusinessClientRequest request)
-    {
-        var client = new BusinessClient
+        public BusinessService(MainDbContext db)
         {
-            Id = Guid.NewGuid(),
-            CompanyName = request.CompanyName,
-            ManagerName = request.ManagerName,
-            Phone = request.Phone,
-            Region = request.Region,
-            PaymentType = request.PaymentType
-        };
+            _db = db;
+        }
 
-        _db.BusinessClients.Add(client);
-        await _db.SaveChangesAsync();
-        return client;
-    }
-
-    public async Task<BusinessSite> AddSiteAsync(BusinessSiteRequest request)
-    {
-        var site = new BusinessSite
+        public async Task<BusinessClient> CreateClientAsync(BusinessClientRequest request)
         {
-            Id = Guid.NewGuid(),
-            BusinessClientId = request.BusinessClientId,
-            SiteName = request.SiteName,
-            Address = request.Address,
-            ContactPhone = request.ContactPhone
-        };
+            var client = new BusinessClient
+            {
+                Id = Guid.NewGuid(),
+                CompanyName = request.CompanyName,
+                ManagerName = request.ManagerName,
+                Phone = request.Phone,
+                Region = request.Region,
+                PaymentType = request.PaymentType
+            };
 
-        _db.BusinessSites.Add(site);
-        await _db.SaveChangesAsync();
-        return site;
-    }
+            _db.BusinessClients.Add(client);
+            await _db.SaveChangesAsync();
+            return client;
+        }
 
-    public async Task<BusinessOrder> CreateOrderAsync(BusinessOrderRequest request)
-    {
-        var order = new BusinessOrder
+        public async Task<BusinessSite> AddSiteAsync(BusinessSiteRequest request)
         {
-            Id = Guid.NewGuid(),
-            BusinessClientId = request.BusinessClientId,
-            BusinessSiteId = request.BusinessSiteId,
-            ServiceType = request.ServiceType,
-            Price = request.Price
-        };
+            var site = new BusinessSite
+            {
+                Id = Guid.NewGuid(),
+                BusinessClientId = request.BusinessClientId,
+                SiteName = request.SiteName,
+                Address = request.Address,
+                ContactPhone = request.ContactPhone
+            };
 
-        _db.BusinessOrders.Add(order);
-        await _db.SaveChangesAsync();
-        return order;
-    }
+            _db.BusinessSites.Add(site);
+            await _db.SaveChangesAsync();
+            return site;
+        }
 
-    public async Task<List<BusinessOrder>> GetClientOrders(Guid businessClientId)
-    {
-        return await _db.BusinessOrders
-            .Where(o => o.BusinessClientId == businessClientId)
-            .ToListAsync();
+        public async Task<BusinessOrder> CreateOrderAsync(BusinessOrderRequest request)
+        {
+            var order = new BusinessOrder
+            {
+                Id = Guid.NewGuid(),
+                BusinessClientId = request.BusinessClientId,
+                BusinessSiteId = request.BusinessSiteId,
+                ServiceType = request.ServiceType,
+                Price = request.Price
+            };
+
+            _db.BusinessOrders.Add(order);
+            await _db.SaveChangesAsync();
+            return order;
+        }
+
+        public async Task<List<BusinessOrder>> GetClientOrders(Guid businessClientId)
+        {
+            return await _db.BusinessOrders
+                .Where(o => o.BusinessClientId == businessClientId)
+                .ToListAsync();
+        }
     }
 }

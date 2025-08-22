@@ -1,8 +1,6 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using FixoraBackend.Data;
 using FixoraBackend.Models;
 using System;
 using System.Linq;
@@ -15,9 +13,9 @@ namespace FixoraBackend.Controllers
     [Route("api/[controller]")]
     public class SupervisorController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
 
-        public SupervisorController(AppDbContext context)
+        public SupervisorController(MainDbContext context)
         {
             _context = context;
         }
@@ -26,7 +24,7 @@ namespace FixoraBackend.Controllers
         [HttpGet("providers")]
         public async Task<IActionResult> GetMyProviders()
         {
-            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             var supervisor = await _context.Supervisors.FirstOrDefaultAsync(s => s.UserId == userId);
 
             if (supervisor == null)
@@ -78,7 +76,7 @@ namespace FixoraBackend.Controllers
         [HttpGet("orders/active")]
         public async Task<IActionResult> GetActiveOrders()
         {
-            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             var supervisor = await _context.Supervisors.FirstOrDefaultAsync(s => s.UserId == userId);
 
             if (supervisor == null)
@@ -95,7 +93,7 @@ namespace FixoraBackend.Controllers
         [HttpGet("orders/completed")]
         public async Task<IActionResult> GetCompletedOrders()
         {
-            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             var supervisor = await _context.Supervisors.FirstOrDefaultAsync(s => s.UserId == userId);
 
             if (supervisor == null)
@@ -112,7 +110,7 @@ namespace FixoraBackend.Controllers
         [HttpGet("orders/warranty")]
         public async Task<IActionResult> GetWarrantyOrders()
         {
-            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             var supervisor = await _context.Supervisors.FirstOrDefaultAsync(s => s.UserId == userId);
 
             if (supervisor == null)
@@ -129,7 +127,7 @@ namespace FixoraBackend.Controllers
         [HttpGet("earnings")]
         public async Task<IActionResult> GetSupervisorEarnings()
         {
-            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             var supervisor = await _context.Supervisors.FirstOrDefaultAsync(s => s.UserId == userId);
 
             if (supervisor == null)

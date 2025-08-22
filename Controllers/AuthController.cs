@@ -9,10 +9,12 @@ using System.Threading.Tasks;
 public class AuthController : ControllerBase
 {
     private readonly AuthService _authService;
+    private readonly SupervisorService _supervisorService;
 
-    public AuthController(AuthService authService)
+    public AuthController(AuthService authService, SupervisorService supervisorService)
     {
         _authService = authService;
+        _supervisorService = supervisorService;
     }
 
     [HttpPost("login")]
@@ -22,38 +24,17 @@ public class AuthController : ControllerBase
         return Ok(new { token });
     }
 
-    
-if (model.Role == "Supervisor")
-{
-    await _supervisorService.CreateSupervisorAsync(user.Id);
-}
-else if (model.Role == "Provider" && !string.IsNullOrEmpty(model.SupervisorCode))
-{
-    var provider = new Provider
+    [HttpPost("change-provider-supervisor")]
+    public async Task<IActionResult> ChangeProviderSupervisor(int providerId, int newSupervisorId)
     {
-        Name = model.FullName,
-        IsActive = false,
-        Specializations = "",
-        // باقي الحقول...
-    };
+        var success = await _supervisorService.ChangeProviderSupervisorAsync(providerId, newSupervisorId, "Admin");
 
-    await _supervisorService.RegisterProviderAsync(provider, model.SupervisorCode);
+        if (!success)
+            return BadRequest(new { message = "Failed to change supervisor" });
+
+        return Ok(new { message = "Supervisor changed successfully" });
+    }
 }
-}
-
-
-
-        [HttpPost("change-provider-supervisor")]
-public async Task<IActionResult> ChangeProviderSupervisor(int providerId, int newSupervisorId)
-{
-    var success = await _supervisorService.ChangeProviderSupervisorAsync(providerId, newSupervisorId, "Admin");
-
-    if (!success)
-        return BadRequest(new { message = "Failed to change supervisor" });
-
-    return Ok(new { message = "Supervisor changed successfully" });
-}
-    }}
 
 
 

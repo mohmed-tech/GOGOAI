@@ -1,11 +1,12 @@
-﻿using FixoraBackend.Data;
+﻿using FixoraBackend.Interfaces;
+using FixoraBackend.Data;
 using FixoraBackend.Services;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-public class NotificationService
+public class NotificationService : INotificationService
 {
     private readonly MainDbContext _db;
 
@@ -71,9 +72,4 @@ public class NotificationService
             Console.WriteLine($"[ADMIN ALERT] {message}");
         }
     }
-
-
-
-
-
 }

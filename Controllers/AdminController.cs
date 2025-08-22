@@ -2,11 +2,23 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace FixoraBackend.Controllers
 {
-    public class AdminController
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AdminController : ControllerBase
     {
+        private readonly MainDbContext _context;
+        private readonly SupervisorService _supervisorService;
+
+        public AdminController(MainDbContext context, SupervisorService supervisorService)
+        {
+            _context = context;
+            _supervisorService = supervisorService;
+        }
+
         [Authorize(Roles = "Admin,Supervisor")]
         [HttpGet("provider/{providerId}/location-history")]
         public async Task<IActionResult> GetProviderLocationHistory(string providerId)
@@ -36,6 +48,5 @@ namespace FixoraBackend.Controllers
                 code = supervisor.Code
             });
         }
-
     }
 }

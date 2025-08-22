@@ -1,6 +1,5 @@
 ﻿using FixoraBackend.DTOs.DTOs;
-using FixoraBackend.Models;
-using Microsoft.AspNetCore.Authorization;
+using FixoraBackend.Services;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -16,7 +15,6 @@ public class BusinessController : ControllerBase
     }
 
     [HttpPost("register")]
-    [Authorize(Roles = "admin")]
     public async Task<IActionResult> Register([FromBody] BusinessClientRequest request)
     {
         var result = await _service.CreateClientAsync(request);
@@ -24,7 +22,6 @@ public class BusinessController : ControllerBase
     }
 
     [HttpPost("add-site")]
-    [Authorize(Roles = "admin,business")]
     public async Task<IActionResult> AddSite([FromBody] BusinessSiteRequest request)
     {
         var site = await _service.AddSiteAsync(request);
@@ -32,7 +29,6 @@ public class BusinessController : ControllerBase
     }
 
     [HttpPost("create-order")]
-    [Authorize(Roles = "business")]
     public async Task<IActionResult> CreateOrder([FromBody] BusinessOrderRequest request)
     {
         var order = await _service.CreateOrderAsync(request);
@@ -40,8 +36,7 @@ public class BusinessController : ControllerBase
     }
 
     [HttpGet("{clientId}/orders")]
-    [Authorize(Roles = "business,admin")]
-    public async Task<IActionResult> GetOrders(Guid clientId)
+    public async Task<IActionResult> GetOrders(System.Guid clientId)
     {
         var orders = await _service.GetClientOrders(clientId);
         return Ok(orders);

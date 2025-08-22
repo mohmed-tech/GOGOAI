@@ -1,8 +1,9 @@
+using FixoraBackend.Interfaces;
 using System;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 
-public class WalletService
+public class WalletService : IWalletService
 {
     private readonly MainDbContext _db;
 
