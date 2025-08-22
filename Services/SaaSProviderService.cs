@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using FixoraBackend.DTOs;
@@ -11,9 +10,9 @@ namespace FixoraBackend.Services
 {
     public class SaaSProviderService : ISaaSProviderService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
 
-        public SaaSProviderService(AppDbContext context)
+        public SaaSProviderService(MainDbContext context)
         {
             _context = context;
         }

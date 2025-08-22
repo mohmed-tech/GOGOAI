@@ -1,18 +1,17 @@
-﻿
-using System;
+﻿using System;
 using System.Threading.Tasks;
-using FixoraBackend.Data;
 using FixoraBackend.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace FixoraBackend.Services
 {
     public class LocationHistoryService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _db;
 
-        public LocationHistoryService(AppDbContext context)
+        public LocationHistoryService(MainDbContext db)
         {
-            _context = context;
+            _db = db;
         }
 
         public async Task SaveProviderLocationAsync(string providerId, double latitude, double longitude, int? orderId = null)
@@ -26,8 +25,8 @@ namespace FixoraBackend.Services
                 OrderId = orderId
             };
 
-            _context.ProviderLocationHistories.Add(history);
-            await _context.SaveChangesAsync();
+            _db.ProviderLocationHistories.Add(history);
+            await _db.SaveChangesAsync();
         }
     }
-}
+}}

@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -13,10 +12,10 @@ namespace FixoraBackend.Services
 {
     public class InvoiceService : IInvoiceService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
         private readonly IReferralService _referralService;
 
-        public InvoiceService(AppDbContext context, IReferralService referralService)
+        public InvoiceService(MainDbContext context, IReferralService referralService)
         {
             _context = context;
             _referralService = referralService;
@@ -293,6 +292,10 @@ namespace FixoraBackend.Services
 
     }
 }
+
+
+
+
 
 
 

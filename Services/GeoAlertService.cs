@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Threading.Tasks;
 using FixoraBackend.Helpers;
 using FixoraBackend.Models;
@@ -10,10 +9,10 @@ namespace FixoraBackend.Services
 {
     public class GeoAlertService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
         private readonly NotificationService _notificationService;
 
-        public GeoAlertService(AppDbContext context, NotificationService notificationService)
+        public GeoAlertService(MainDbContext context, NotificationService notificationService)
         {
             _context = context;
             _notificationService = notificationService;

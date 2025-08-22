@@ -1,5 +1,4 @@
-﻿
-using FixoraBackend.DTOs;
+﻿using FixoraBackend.DTOs;
 using FixoraBackend.Interfaces;
 using FixoraBackend.Models;
 using Microsoft.EntityFrameworkCore;
@@ -10,9 +9,9 @@ namespace FixoraBackend.Services
 {
     public class BusinessContractService : IBusinessContractService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
 
-        public BusinessContractService(AppDbContext context)
+        public BusinessContractService(MainDbContext context)
         {
             _context = context;
         }

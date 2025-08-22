@@ -3,15 +3,13 @@ using FixoraBackend.Services;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Threading.Tasks;
-using static OrderService;
 
 public class OrderService
 {
-
-    private readonly AppDbContext _context;
+    private readonly MainDbContext _context;
     private readonly IReferralService _referralService;
 
-    public OrderService(AppDbContext context, IReferralService referralService)
+    public OrderService(MainDbContext context, IReferralService referralService)
     {
         _context = context;
         _referralService = referralService;

@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using FixoraBackend.DTOs;
@@ -11,10 +10,10 @@ namespace FixoraBackend.Services
 {
     public class PayoutService : IPayoutService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
         private readonly IWalletService _walletService;
 
-        public PayoutService(AppDbContext context, IWalletService walletService)
+        public PayoutService(MainDbContext context, IWalletService walletService)
         {
             _context = context;
             _walletService = walletService;

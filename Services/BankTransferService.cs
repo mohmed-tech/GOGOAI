@@ -1,5 +1,4 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.IO;
 using System.Text;
@@ -39,50 +38,6 @@ namespace FixoraBackend.Services
                 Console.WriteLine("Bank Transfer Error: " + ex.Message);
                 return false;
             }
-        }
-
-
-        public async Task<bool> UpdatePayoutStatusAsync(int payoutId, string status)
-        {
-            var payout = await _context.PayoutRequests.FindAsync(payoutId);
-            if (payout == null) return false;
-
-            payout.Status = status;
-
-            if (status == "Paid")
-            {
-                payout.PaidAt = DateTime.UtcNow;
-
-                // ✅ إذا كانت طريقة الدفع STCPay
-                if (payout.PaymentMethod == "STCPay")
-                {
-                    var stcResult = await _stcPayService.SendPaymentAsync(
-                        payout.PaymentDetails,
-                        payout.Amount,
-                        $"Payout-{payout.Id}"
-                    );
-
-                    if (!stcResult)
-                        throw new InvalidOperationException("فشل تحويل المبلغ عبر STCPay.");
-                }
-
-                // ✅ إذا كانت طريقة الدفع تحويل بنكي
-                else if (payout.PaymentMethod == "BankTransfer")
-                {
-                    var bankResult = await _bankTransferService.SendBankTransferAsync(
-                        payout.PaymentDetails, // رقم الحساب البنكي
-                        payout.Amount,
-                        "Beneficiary Name", // يمكن جلبه من بيانات المستخدم
-                        $"Payout-{payout.Id}"
-                    );
-
-                    if (!bankResult)
-                        throw new InvalidOperationException("فشل التحويل البنكي.");
-                }
-            }
-
-            _context.PayoutRequests.Update(payout);
-            return await _context.SaveChangesAsync() > 0;
         }
     }
 }

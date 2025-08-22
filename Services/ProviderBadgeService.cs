@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using FixoraBackend.DTOs;
@@ -11,9 +10,9 @@ namespace FixoraBackend.Services
 {
     public class ProviderBadgeService : IProviderBadgeService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
 
-        public ProviderBadgeService(AppDbContext context)
+        public ProviderBadgeService(MainDbContext context)
         {
             _context = context;
         }

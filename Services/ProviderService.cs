@@ -1,10 +1,17 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace FixoraBackend.Services
 {
-    public class ProviderService
+    public class ProviderService : IProviderService
     {
-        
+        private readonly MainDbContext _context;
+
+        public ProviderService(MainDbContext context)
+        {
+            _context = context;
+        }
 
 public async Task<Provider> RegisterProviderAsync(Provider provider, string supervisorCode)
         {

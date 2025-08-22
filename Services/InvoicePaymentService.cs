@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Threading.Tasks;
 using FixoraBackend.DTOs;
 using FixoraBackend.Interfaces;
@@ -10,9 +9,9 @@ namespace FixoraBackend.Services
 {
     public class InvoicePaymentService : IInvoicePaymentService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
 
-        public InvoicePaymentService(AppDbContext context)
+        public InvoicePaymentService(MainDbContext context)
         {
             _context = context;
         }

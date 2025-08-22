@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using FixoraBackend.DTOs;
@@ -11,10 +10,10 @@ namespace FixoraBackend.Services
 {
     public class ReferralService : IReferralService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
         private readonly IWalletService _walletService; // ✅ إضافة خدمة المحفظة
 
-        public ReferralService(AppDbContext context, IWalletService walletService)
+        public ReferralService(MainDbContext context, IWalletService walletService)
         {
             _context = context;
             _walletService = walletService;
@@ -143,6 +142,7 @@ namespace FixoraBackend.Services
         }
     }
 }
+
 
 
 
