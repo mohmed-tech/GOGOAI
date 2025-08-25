@@ -2,12 +2,12 @@
 using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
-namespace FixoraBackend.DTOs
+namespace FixoraBackend.Models
 {
     public class WorkProofUploadRequest
     {
         [Required]
-        public int OrderId { get; set; }
+        public Guid OrderId { get; set; }
 
         [Required]
         public IFormFile File { get; set; }

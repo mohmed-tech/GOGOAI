@@ -1,3 +1,4 @@
+using FixoraBackend.Models;
 using System.Threading.Tasks;
 
 namespace FixoraBackend.Interfaces

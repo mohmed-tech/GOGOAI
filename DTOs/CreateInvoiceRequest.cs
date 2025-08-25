@@ -77,4 +77,3 @@ namespace FixoraBackend.DTOs
 
         public decimal Amount { get; set; }
     }
-}

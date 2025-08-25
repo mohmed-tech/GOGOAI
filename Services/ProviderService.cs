@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
+using FixoraBackend.Interfaces;
+using FixoraBackend.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace FixoraBackend.Services

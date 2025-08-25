@@ -1,4 +1,5 @@
 ﻿using FixoraBackend.DTOs.DTOs;
+using FixoraBackend.Models;
 using FixoraBackend.Services;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;

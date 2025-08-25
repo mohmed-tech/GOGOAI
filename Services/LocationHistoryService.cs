@@ -29,4 +29,4 @@ namespace FixoraBackend.Services
             await _db.SaveChangesAsync();
         }
     }
-}}
+}

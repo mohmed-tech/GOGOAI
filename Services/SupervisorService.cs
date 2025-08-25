@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
@@ -10,31 +9,14 @@ namespace FixoraBackend.Services
 {
     public class SupervisorService
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
 
-        public SupervisorService(AppDbContext context)
+        public SupervisorService(MainDbContext context)
         {
             _context = context;
         }
 
 
-        // ربط مزود خدمة بالسوبرفايزر
-        public async Task<Provider> RegisterProviderAsync(Provider provider, string supervisorCode)
-        {
-            if (!string.IsNullOrEmpty(supervisorCode))
-            {
-                var supervisor = await _context.Supervisors.FirstOrDefaultAsync(s => s.Code == supervisorCode);
-                if (supervisor != null)
-                {
-                    provider.SupervisorId = supervisor.Id;
-                }
-            }
-
-            _context.Providers.Add(provider);
-            await _context.SaveChangesAsync();
-
-            return provider;
-        }
 
 
 

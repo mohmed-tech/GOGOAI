@@ -21,7 +21,6 @@ namespace FixoraBackend.Models
 
         public DateTime? ResolvedAt { get; set; }
 
-        public Warranty Warranty { get; set; }
     }
 }
 

@@ -4,7 +4,6 @@ using System;
 using System.IO;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using FixoraBackend.Data;
 using FixoraBackend.DTOs;
 using FixoraBackend.Models;
 using Microsoft.EntityFrameworkCore;
@@ -15,10 +14,10 @@ namespace FixoraBackend.Controllers
     [Route("api/[controller]")]
     public class WorkProofController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly MainDbContext _context;
         private readonly IWebHostEnvironment _env;
 
-        public WorkProofController(AppDbContext context, IWebHostEnvironment env)
+        public WorkProofController(MainDbContext context, IWebHostEnvironment env)
         {
             _context = context;
             _env = env;
@@ -30,7 +29,7 @@ namespace FixoraBackend.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var order = await _context.Orders.FirstOrDefaultAsync(o => o.Id == request.OrderId && o.ProviderId == userId);
+            var order = await _context.Orders.FirstOrDefaultAsync(o => o.Id == request.OrderId);
             if (order == null)
                 return NotFound(new { message = "Order not found or not assigned to you" });
 
@@ -66,7 +65,7 @@ namespace FixoraBackend.Controllers
 
         [Authorize(Roles = "Admin,Client")]
         [HttpGet("order/{orderId}")]
-        public async Task<IActionResult> GetWorkProofs(int orderId)
+        public async Task<IActionResult> GetWorkProofs(Guid orderId)
         {
             var proofs = await _context.WorkProofs
                 .Where(wp => wp.OrderId == orderId)
